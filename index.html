@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP Z Workstations - 虚拟专区</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide 图标库 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* 自定义动画关键帧 */
+        @keyframes fade-in-up {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slide-up {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* 应用动画类 */
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+
+        .animate-slide-up {
+            animation: slide-up 0.3s ease-out forwards;
+        }
+
+        .animate-scroll {
+            animation: scroll 20s linear infinite;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* 遮罩效果 */
+        .mask-image-fade-top {
+            mask-image: linear-gradient(to bottom, transparent, black 20%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%);
+        }
+
+        /* 隐藏滚动条但保留功能 */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-[#050505] text-white font-sans overflow-x-hidden selection:bg-blue-600">
+
+    <!-- 背景层：极光光效 -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <!-- 左上蓝光 -->
+        <div class="absolute -top-[20%] -left-[10%] w-[800px] h-[800px] bg-blue-900/30 rounded-full blur-[120px] mix-blend-screen animate-pulse-slow"></div>
+        <!-- 右下紫光 -->
+        <div class="absolute -bottom-[20%] -right-[10%] w-[900px] h-[900px] bg-purple-900/20 rounded-full blur-[140px] mix-blend-screen"></div>
+        <!-- 网格纹理 (使用SVG base64模拟) -->
+        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
+    </div>
+
+    <!-- 顶部导航栏 -->
+    <nav class="relative z-50 flex items-center justify-between px-6 md:px-12 h-20 border-b border-white/10 backdrop-blur-md bg-black/20">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                <span class="font-bold italic text-xl text-white pr-0.5 pt-0.5" style="font-family: serif;">hp</span>
+            </div>
+            <div class="h-6 w-[1px] bg-white/20"></div>
+            <span class="text-lg font-bold tracking-wider text-white/90">Z WORKSTATIONS <span class="text-blue-400 text-xs align-top ml-1">专区</span></span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-8 text-sm text-gray-300 font-medium">
+            <a href="#" class="hover:text-white transition-colors relative group">
+                首页
+                <span class="absolute -bottom-6 left-0 w-full h-0.5 bg-blue-500 scale-x-0 group-hover:scale-x-100 transition-transform"></span>
+            </a>
+            <a href="#" class="text-white relative">
+                直播大厅
+                <span class="absolute -bottom-6 left-0 w-full h-0.5 bg-blue-500 shadow-[0_0_10px_#3b82f6]"></span>
+            </a>
+            <a href="#" class="hover:text-white transition-colors">新品发布</a>
+            <a href="#" class="hover:text-white transition-colors">行业解决方案</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <button class="hidden md:flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-colors group">
+                <i data-lucide="gift" class="w-4 h-4 text-purple-400 group-hover:rotate-12 transition-transform"></i>
+                <span class="text-xs">签到有礼</span>
+            </button>
+            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-gray-700 to-gray-600 border border-white/20 overflow-hidden">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" />
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="relative z-10 w-full max-w-[1600px] mx-auto px-6 md:px-12 pt-12 pb-20 md:pb-8 min-h-[calc(100vh-80px)] flex flex-col md:flex-row gap-12 items-center">
+        
+        <!-- 左侧：文案与活动信息 -->
+        <div class="w-full md:w-5/12 flex flex-col justify-center space-y-8 animate-fade-in-up">
+            
+            <!-- 标签 -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-blue-500/30 bg-blue-500/10 text-blue-400 text-xs font-bold tracking-wider w-fit">
+                <i data-lucide="zap" class="w-3 h-3 fill-current"></i>
+                <span>Z by HP 全新发布</span>
+            </div>
+
+            <!-- 主标题 -->
+            <div>
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight tracking-tight">
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">算力重构</span>
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 filter drop-shadow-[0_0_20px_rgba(59,130,246,0.5)]">
+                        创无止境
+                    </span>
+                </h1>
+                <p class="mt-6 text-gray-400 text-lg leading-relaxed max-w-lg">
+                    专为极客与创意大师打造。搭载全新英特尔® 至强® 处理器，释放超乎想象的性能潜力。来直播间，见证生产力革命。
+                </p>
+            </div>
+
+            <!-- 日程表 -->
+            <div class="bg-white/5 border border-white/10 rounded-xl p-5 backdrop-blur-sm">
+                <div class="flex items-center gap-2 mb-4 text-sm font-bold text-gray-200">
+                    <i data-lucide="clock" class="w-4 h-4 text-blue-500"></i>
+                    <span>今日直播日程</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-sm group cursor-pointer p-2 rounded hover:bg-white/5 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="text-gray-500 font-mono">14:00</span>
+                            <span class="text-white group-hover:text-blue-400 transition-colors">Z8 Fury 性能实测与拆解</span>
+                        </div>
+                        <div class="px-2 py-0.5 rounded bg-red-500/20 text-red-500 text-[10px] border border-red-500/20 animate-pulse">进行中</div>
+                    </div>
+                    <div class="flex items-center justify-between text-sm group cursor-pointer p-2 rounded hover:bg-white/5 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="text-gray-500 font-mono">15:30</span>
+                            <span class="text-gray-300">影视后期大师班：光追渲染</span>
+                        </div>
+                        <div class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 text-[10px] border border-blue-500/20">预约</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 按钮组 -->
+            <div class="flex gap-4 pt-2">
+                <button class="flex-1 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-bold rounded-lg shadow-lg shadow-blue-900/50 transition-all flex items-center justify-center gap-2 group">
+                    探索 Z 系列
+                    <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <button class="px-6 py-4 border border-white/20 hover:bg-white/5 rounded-lg text-white font-medium transition-colors flex items-center gap-2">
+                    <i data-lucide="monitor" class="w-4 h-4"></i>
+                    机型对比
+                </button>
+            </div>
+
+        </div>
+
+        <!-- 右侧：直播交互区 -->
+        <div class="w-full md:w-7/12 h-full flex flex-col relative group perspective-1000 min-h-[400px]">
+            
+            <!-- 装饰边框光晕 -->
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl blur-xl -z-10"></div>
+
+            <div class="relative flex-1 bg-[#121212] border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+                
+                <!-- 视频头部 -->
+                <div class="h-14 bg-black/40 backdrop-blur-md border-b border-white/5 flex items-center justify-between px-4 z-20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full border-2 border-red-500 p-0.5 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop" class="w-full h-full rounded-full object-cover" alt="Host" />
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-white leading-none mb-1">HP 官方直播间</div>
+                            <div class="text-[10px] text-gray-400 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                2.4W 人气
+                            </div>
+                        </div>
+                        <button class="bg-red-600 text-white text-xs px-3 py-1 rounded-full font-bold ml-2 hover:bg-red-500 transition-colors">
+                            + 关注
+                        </button>
+                    </div>
+                    <div class="flex gap-2 items-center">
+                        <div class="px-2 py-1 bg-white/5 rounded text-[10px] text-gray-400">ID: 88219</div>
+                        <i data-lucide="share-2" class="w-4 h-4 text-gray-400 cursor-pointer hover:text-white"></i>
+                    </div>
+                </div>
+
+                <!-- 视频画面区域 -->
+                <div class="flex-1 relative bg-gray-900 group-hover:scale-[1.00] transition-transform duration-500 overflow-hidden">
+                    <!-- 背景图 -->
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1616469829941-c7200edec809?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-80"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/20"></div>
+                    
+                    <!-- 弹幕浮层 (Left Side) -->
+                    <div id="comments-container" class="absolute bottom-4 left-4 w-[280px] h-[200px] overflow-hidden mask-image-fade-top flex flex-col justify-end gap-2 z-10 pointer-events-none">
+                        <!-- 初始弹幕由 JS 生成 -->
+                    </div>
+
+                    <!-- 右侧悬浮功能区 -->
+                    <div class="absolute bottom-20 right-4 w-16 flex flex-col gap-3 items-center z-20">
+                        <!-- 购物袋 -->
+                        <div class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform relative group/bag">
+                            <i data-lucide="shopping-bag" class="text-white w-5 h-5"></i>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">3</span>
+                            <div class="absolute right-14 top-1/2 -translate-y-1/2 bg-white text-black text-xs font-bold px-3 py-1.5 rounded opacity-0 group-hover/bag:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                                ZBook Fury G8
+                            </div>
+                        </div>
+                        <!-- 点赞按钮 -->
+                        <div id="like-btn" class="w-12 h-12 rounded-full bg-gradient-to-b from-red-500 to-red-600 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform shadow-lg shadow-red-900/50 select-none">
+                            <i data-lucide="heart" class="text-white fill-white w-5 h-5 animate-pulse-slow"></i>
+                        </div>
+                        <div id="like-count" class="text-xs font-bold text-white drop-shadow-md">12450</div>
+                    </div>
+
+                    <!-- 播放按钮 -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 pointer-events-auto cursor-pointer hover:bg-blue-600 hover:border-blue-600 transition-all group/play">
+                            <i data-lucide="play" class="ml-1 text-white fill-white w-6 h-6 group-hover/play:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部输入框 -->
+                <div class="h-16 bg-[#1a1a1a] border-t border-white/10 flex items-center px-4 gap-3 z-20">
+                    <div class="flex-1 bg-white/5 rounded-full h-10 flex items-center px-4 border border-white/5 focus-within:border-blue-500/50 transition-colors">
+                        <input 
+                            type="text" 
+                            id="comment-input"
+                            placeholder="说点什么参与互动..." 
+                            class="bg-transparent border-none outline-none text-sm text-white w-full placeholder-gray-500 focus:ring-0"
+                        />
+                    </div>
+                    <button 
+                        id="send-btn"
+                        class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-500 flex items-center justify-center transition-colors shadow-lg shadow-blue-900/20"
+                    >
+                        <i data-lucide="send" class="ml-0.5 w-4 h-4 text-white"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 底部跑马灯 -->
+    <div class="fixed bottom-0 w-full h-12 bg-black/40 backdrop-blur-sm border-t border-white/5 flex items-center overflow-hidden z-20">
+        <div class="flex items-center gap-12 animate-scroll whitespace-nowrap px-4 text-xs font-bold text-gray-500 uppercase tracking-widest opacity-50">
+            <span>Powered by Intel Xeon</span>
+            <span>NVIDIA RTX A6000</span>
+            <span>Windows 11 Pro for Workstations</span>
+            <span>Z by HP Data Science Stack</span>
+            <span>Unreal Engine 5</span>
+            <span>Adobe Creative Cloud</span>
+            <span>Redshift</span>
+            <span>Octane Render</span>
+            <!-- 重复一遍以实现无缝滚动 -->
+            <span>Powered by Intel Xeon</span>
+            <span>NVIDIA RTX A6000</span>
+            <span>Windows 11 Pro for Workstations</span>
+            <span>Z by HP Data Science Stack</span>
+            <span>Unreal Engine 5</span>
+            <span>Adobe Creative Cloud</span>
+            <span>Redshift</span>
+            <span>Octane Render</span>
+        </div>
+    </div>
+
+    <!-- 脚本逻辑 -->
+    <script>
+        // 初始化图标
+        lucide.createIcons();
+
+        // 状态管理
+        let likes = 12450;
+        const initialComments = [
+            { id: 1, name: '设计狮阿强', content: 'Z8 Fury 跑渲染太快了吧！', type: 'vip' },
+            { id: 2, name: 'Geek_Studio', content: '显卡是A6000吗？', type: 'normal' },
+            { id: 3, name: '影视后期-老张', content: '我也想要这台移动站...', type: 'normal' },
+            { id: 4, name: 'HP铁粉', content: '这个颜值绝了', type: 'vip' },
+        ];
+
+        // DOM 元素
+        const commentsContainer = document.getElementById('comments-container');
+        const commentInput = document.getElementById('comment-input');
+        const sendBtn = document.getElementById('send-btn');
+        const likeBtn = document.getElementById('like-btn');
+        const likeCountEl = document.getElementById('like-count');
+
+        // 渲染单条评论
+        function createCommentEl(comment) {
+            const div = document.createElement('div');
+            div.className = 'animate-slide-up self-start bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/5 text-xs flex items-center gap-2 shadow-sm mb-2';
+            
+            const nameColor = comment.type === 'vip' ? 'text-yellow-400' : (comment.type === 'me' ? 'text-green-400' : 'text-blue-300');
+            
+            div.innerHTML = `
+                <span class="font-bold ${nameColor}">${comment.name}:</span>
+                <span class="text-white/90">${comment.content}</span>
+            `;
+            return div;
+        }
+
+        // 初始化评论
+        function renderComments() {
+            initialComments.forEach(c => {
+                commentsContainer.appendChild(createCommentEl(c));
+            });
+        }
+        renderComments();
+
+        // 发送评论逻辑
+        function handleSend() {
+            const text = commentInput.value.trim();
+            if (!text) return;
+
+            const newComment = { 
+                id: Date.now(), 
+                name: '我', 
+                content: text, 
+                type: 'me' 
+            };
+            
+            const el = createCommentEl(newComment);
+            commentsContainer.appendChild(el);
+            
+            // 保持弹幕数量不超过6条，移除顶部的
+            if (commentsContainer.children.length > 6) {
+                commentsContainer.removeChild(commentsContainer.firstElementChild);
+            }
+
+            commentInput.value = '';
+        }
+
+        // 绑定发送事件
+        sendBtn.addEventListener('click', handleSend);
+        commentInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSend();
+        });
+
+        // 点赞逻辑
+        likeBtn.addEventListener('click', () => {
+            likes++;
+            likeCountEl.innerText = likes > 10000 ? '1.2w+' : likes;
+            
+            // 简单的点击缩放反馈
+            likeBtn.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                likeBtn.style.transform = '';
+            }, 150);
+        });
+
+    </script>
+</body>
+</html>
